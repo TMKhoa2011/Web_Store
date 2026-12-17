@@ -1,7 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Web_Store.AppData;
-using Web_Store.Data;
 using Web_Store.Models;
 
 namespace Web_Store.Controllers
@@ -15,24 +14,32 @@ namespace Web_Store.Controllers
             _context = context;
         }
 
-        public IActionResult Index()
+        // Hiển thị danh sách sản phẩm (hỗ trợ lọc tùy chọn theo categoryId)
+        public async Task<IActionResult> Index(int? categoryId)
         {
-            return View();
+            var query = _context.Products.AsQueryable();
+
+            if (categoryId.HasValue)
+            {
+                query = query.Where(p => p.CategoryId == categoryId.Value);
+            }
+
+            List<Product> products = await query.ToListAsync();
+            return View("Listpro", products);
         }
 
-        // Action lọc danh sách sản phẩm theo mã danh mục (CategoryId)
+        // Lọc danh sách sản phẩm theo mã danh mục (CategoryId)
         public async Task<IActionResult> Listpro(int id)
         {
             List<Product> listpro = await _context.Products
                                                   .Where(p => p.CategoryId == id)
                                                   .ToListAsync();
-            return View(listpro);
+            return View("Listpro", listpro);
         }
 
-        // === BỔ SUNG THÊM ACTION NÀY ĐỂ XEM CHI TIẾT SẢN PHẨM ===
+        // Xem chi tiết sản phẩm
         public async Task<IActionResult> Detail(int id)
         {
-            // Tìm sản phẩm trong cơ sở dữ liệu theo Id
             var product = await _context.Products.FirstOrDefaultAsync(p => p.Id == id);
 
             if (product == null)
@@ -40,7 +47,6 @@ namespace Web_Store.Controllers
                 return NotFound();
             }
 
-            // Trả về đúng tên file view "productdetail" kèm theo dữ liệu sản phẩm
             return View("productdetail", product);
         }
     }

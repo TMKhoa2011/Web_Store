@@ -1,0 +1,22 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using Web_Store.Data
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+<div class="login-partial" style="margin: 6px 0; font-size: 13px;">
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <span style="margin-right: 10px;">Hello <strong>@UserManager.GetUserName(User)</strong>!</span>
+        <form asp-controller="User" asp-action="Logout" method="post" style="display: inline;">
+            @Html.AntiForgeryToken()
+            <button type="submit" style="background: none; border: none; color: #007bff; cursor: pointer; padding: 0; font-size: 13px; text-decoration: underline;">
+                Logout
+            </button>
+        </form>
+    }
+    else
+    {
+        <a asp-controller="User" asp-action="Register" style="margin-right: 10px;">Register</a>
+        <a asp-controller="User" asp-action="Login">Login</a>
+    }
+</div>

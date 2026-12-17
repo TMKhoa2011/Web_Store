@@ -59,10 +59,10 @@
 
         <div style="float: right; text-align: right;">
             <div style="margin-bottom: 10px;">
-                <a href="@Url.Action("Checkout", "Home")" style="display: inline-block; padding: 8px 14px; background-color: #e8eef2; border: 1px solid #c5d3dc; color: #2b7cb3; font-weight: bold; text-decoration: none;">Proceed to Checkout</a>
+                <a asp-controller="Home" asp-action="Checkout" style="display: inline-block; padding: 8px 14px; background-color: #e8eef2; border: 1px solid #c5d3dc; color: #2b7cb3; font-weight: bold; text-decoration: none;">Proceed to Checkout</a>
             </div>
             <div>
-                <a href="@Url.Action("Index", "Product")" style="display: inline-block; padding: 8px 14px; background-color: #e8eef2; border: 1px solid #c5d3dc; color: #2b7cb3; font-weight: bold; text-decoration: none;">Continue Shopping</a>
+                <a asp-controller="Product" asp-action="Index" style="display: inline-block; padding: 8px 14px; background-color: #e8eef2; border: 1px solid #c5d3dc; color: #2b7cb3; font-weight: bold; text-decoration: none;">Continue Shopping</a>
             </div>
         </div>
     </form>
@@ -70,7 +70,7 @@
 else
 {
     <p>Giỏ hàng của bạn đang trống.</p>
-    <p><a href="@Url.Action("Index", "Product")">Quay lại danh sách sản phẩm</a></p>
+    <p><a asp-controller="Product" asp-action="Index">Quay lại danh sách sản phẩm</a></p>
 }
 
 <div class="cleaner"></div>

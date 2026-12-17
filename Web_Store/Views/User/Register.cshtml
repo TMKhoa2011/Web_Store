@@ -1,12 +1,14 @@
-﻿@{
+﻿@model Web_Store.Models.RegisterViewModel
+@{
     ViewData["Title"] = "Register";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
 }
-@model Web_Store.Models.RegisterViewModel
 
 <h2>Đăng ký tài khoản mới</h2>
 
 <div class="content_section" style="width: 50%; margin: 0 auto; padding: 20px;">
-    <form asp-action="Register" method="post">
+    <form asp-action="Register" asp-controller="User" method="post">
+        @Html.AntiForgeryToken()
 
         <!-- Hiển thị tổng hợp lỗi nếu có -->
         <div asp-validation-summary="ModelOnly" class="text-danger" style="color: red; margin-bottom: 15px;"></div>
@@ -38,7 +40,6 @@
         <div class="form-group">
             <button type="submit" class="subscribebtn" style="padding: 10px 20px; background-color: #333; color: #fff; border: none; cursor: pointer; font-weight: bold;">Đăng Ký</button>
         </div>
-
     </form>
 </div>
 

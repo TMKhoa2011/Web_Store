@@ -1,7 +1,8 @@
-﻿@{
+﻿@model List<Web_Store.Models.Product>
+@{
     ViewData["Title"] = "List Products";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
 }
-@model List<Web_Store.Models.Product>
 
 <style>
     /* Dàn đều 3 cột lấp đầy toàn bộ khoảng trống bên phải */
@@ -82,7 +83,7 @@
         }
 </style>
 
-<h2>Danh sách sản phẩm theo danh mục</h2>
+<h2>Danh sách sản phẩm</h2>
 
 @if (Model != null && Model.Any())
 {
